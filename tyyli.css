@@ -1,0 +1,92 @@
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-display: swap; src: url(fontit/instrument-serif-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url(fontit/instrument-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-display: swap; src: url(fontit/instrument-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Whisper"; font-display: swap; src: url(fontit/whisper-latin-400-normal.woff2) format("woff2"); }
+
+/* Värit save the date -kortista. Vaihda sävy tästä, niin se muuttuu koko sivulla. */
+:root {
+  color-scheme: light;
+  --valkoinen: #e8e6e0;   /* kortin tausta */
+  --sininen: #004aad;     /* kortin nimet ja päivä */
+  --kasiala: #d67c43;     /* kortin käsiala, vain isoon tekstiin */
+  --ruskea: #4a3025;      /* puvun ruskea */
+  --teippi: #d6d4c9;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "Instrument Sans", Arial, sans-serif;
+  --reuna: max(5vw, 20px);
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--valkoinen); color: var(--ruskea); font: 17px/1.55 var(--sans); overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--kasiala); outline-offset: 3px; }
+
+h1, h2 { font-family: var(--serif); font-style: italic; font-weight: 400; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(44px, 6vw, 76px); }
+.kasiala { font-family: "Whisper", cursive; color: var(--kasiala); line-height: 1; }
+
+/* Yläpalkki */
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--reuna); color: var(--sininen); }
+header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+header a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.merkki { font: italic 24px/1 var(--serif); white-space: nowrap; }
+nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+
+/* Etusivu */
+.alku { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 5vw; max-width: 1320px; margin: auto; padding: clamp(24px, 3vw, 48px) var(--reuna) clamp(56px, 7vw, 104px); }
+.alku .teksti > .kasiala { font-size: clamp(46px, 6.4vw, 92px); transform: rotate(-5deg); transform-origin: left; margin-bottom: .3em; }
+h1 { color: var(--sininen); font-size: clamp(64px, 10vw, 148px); line-height: .9; }
+.paiva { display: flex; flex-wrap: wrap; gap: 0 1.2em; margin-top: 1em; color: var(--sininen); font: italic clamp(28px, 3.2vw, 44px)/1.2 var(--serif); }
+
+/* Teipattu kortti tai valokuva */
+.kortti { position: relative; width: 100%; max-width: 430px; justify-self: center; transform: rotate(1.6deg); }
+.kortti::before { content: ""; position: absolute; z-index: 1; top: -24px; left: 24%; width: 52%; height: 50px; transform: rotate(-2.5deg);
+  background: linear-gradient(100deg, #dddbd1, var(--teippi) 35%, #e0ded5 52%, #cfcdc1 56%, #d9d7cd);
+  clip-path: polygon(0 6%, 100% 0, 98% 18%, 100% 34%, 98.4% 52%, 100% 70%, 99% 100%, 2% 96%, 0 80%, 1.6% 60%, 0 42%, 1.8% 24%); }
+.kortti img, .paperi { display: block; width: 100%; aspect-ratio: 600 / 860; object-fit: cover; }
+.paperi { background: var(--sininen); color: var(--valkoinen); padding: 18% 10% 8%; display: flex; flex-direction: column; justify-content: space-between; text-align: center; container-type: inline-size; }
+.paperi .kasiala { color: inherit; font-size: 19cqw; transform: rotate(-6deg); }
+.numerot { font: italic 34cqw/.82 var(--serif); letter-spacing: -.03em; padding-bottom: .08em; }
+
+/* Lähtölaskenta */
+.laskuri { background: var(--sininen); color: var(--valkoinen); padding: clamp(28px, 4vw, 52px) var(--reuna); text-align: center; }
+.laskuri p { font: italic clamp(30px, 4.6vw, 60px)/1 var(--serif); }
+.laskuri strong { font-weight: 400; font-size: 2.1em; letter-spacing: -.02em; margin-right: .08em; }
+
+/* Vieraille */
+.vieraille { max-width: 1320px; margin: auto; padding: clamp(56px, 8vw, 112px) var(--reuna); }
+.vieraille h2 { color: var(--sininen); margin-bottom: .7em; }
+dl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.5vw, 48px) 32px; }
+dl div { grid-column: span 2; border-top: 1px solid var(--ruskea); padding-top: 14px; }
+dl div:not(.tulossa) { grid-column: span 3; border-top-width: 3px; border-color: var(--sininen); }
+dt { font-weight: 600; }
+dl div:not(.tulossa) dd { color: var(--sininen); font: italic clamp(28px, 3.2vw, 42px)/1.1 var(--serif); margin-top: 8px; }
+dd small { display: block; font: 16px/1.5 var(--sans); color: var(--ruskea); margin-top: 10px; }
+
+/* Suunnittelu */
+.suunnittelu { background: var(--ruskea); color: var(--valkoinen); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px 7vw; padding: clamp(56px, 8vw, 112px) max(var(--reuna), calc((100vw - 1320px) / 2 + 5vw)); }
+.suunnittelu p { max-width: 34ch; margin-top: 1.2em; }
+ol { list-style: none; padding: 0; }
+li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 0 0 30px 40px; }
+li:last-child { padding-bottom: 0; }
+li b { font: italic 28px/1 var(--serif); }
+li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border: 2px solid var(--kasiala); border-radius: 50%; }
+li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 23px; bottom: -5px; width: 2px; background: var(--kasiala); }
+li.valmis::before { background: var(--kasiala); }
+li.nyt::before { background: radial-gradient(circle, var(--kasiala) 0 4px, transparent 5px); }
+
+/* Alatunniste */
+footer { text-align: center; color: var(--sininen); padding: clamp(48px, 6vw, 80px) var(--reuna); }
+footer .kasiala { font-size: clamp(48px, 7vw, 84px); transform: rotate(-4deg); margin-bottom: .45em; }
+
+@media (max-width: 640px) {
+  .alku { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .kortti { max-width: 320px; }
+  h1 { font-size: clamp(56px, 18vw, 96px); }
+  dl { gap: 26px 20px; }
+  dl div { grid-column: span 3; }
+  dl div:not(.tulossa) { grid-column: 1 / -1; }
+  .suunnittelu { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
